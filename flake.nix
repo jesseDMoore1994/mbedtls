@@ -23,6 +23,11 @@
           ]))
           pkgs.perl
         ];
+        fixupPhase = ''
+          pwd
+          ls
+          cp ../LICENSE $out
+        '';
       };
   in rec {
     defaultApp = inputs.utils.lib.mkApp { drv = defaultPackage; };
